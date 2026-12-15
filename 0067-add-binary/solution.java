@@ -1,27 +1,37 @@
 class Solution {
     public String addBinary(String a, String b) {
-        StringBuilder ans = new StringBuilder();
         int i = a.length() - 1, j = b.length() - 1;
-        int c = 0;
-        while(i>=0 || j>=0){
-            int m = (i>=0) ? a.charAt(i--) - '0' : 0;
-            int n = (j>=0) ? b.charAt(j--) - '0' : 0;
-            int total = m+n+c;
-            switch(total){
-                case 3 : ans.append(1);
-                c = 1;
-                break;
-                case 2 : ans.append(0);
-                c = 1;
-                break;
-                case 1 : ans.append(1);
-                c = 0;
-                break;
-                case 0 : ans.append(0);
-                break;
+        char carry = '0';
+        StringBuilder s = new StringBuilder();
+        while(i>=0 || j>=0 || carry == '1'){
+            char ch1 = (i>=0) ? a.charAt(i) : '0';
+            char ch2 = (j>=0) ? b.charAt(j) : '0';
+            if(ch1 == '1' && (ch1 == ch2)){
+                if(carry == '1'){
+                    s.append('1');
+                    carry = '1';
+                }
+                else{
+                    s.append('0');
+                    carry = '1';
+                }
             }
+            else if(ch1 == '1' || ch2 == '1'){
+                if(carry == '1'){
+                    s.append('0');
+                    carry = '1';
+                }
+                else{
+                    s.append('1');
+                }
+            }
+            else if(carry == '1'){
+                s.append('1');
+                carry = '0';
+            }
+            else s.append('0');
+            --i;--j;
         }
-        if(c>0) ans.append(1);
-        return ans.reverse().toString();
+        return s.reverse().toString();
     }
 }
