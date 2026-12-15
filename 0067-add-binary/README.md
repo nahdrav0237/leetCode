@@ -9,8 +9,8 @@
 
 | Metric | Value | Percentile |
 |---|---|---|
-| **Runtime** | `2 ms` | Beats 90.4% |
-| **Memory** | `41.6 MB` | Beats 9.3% |
+| **Runtime** | `2 ms` | Beats 90.2% |
+| **Memory** | `41.6 MB` | Beats 9.2% |
 
 ## Description
 
