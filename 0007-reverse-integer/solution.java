@@ -1,19 +1,15 @@
 class Solution {
     public int reverse(int x) {
-        long num = 0;
-        int a = x;
-        if(a<0) a=0-x;
+        int a = x, rev = 0;
+        a = Math.abs(a);
         while(a>0){
-            num =((num*10)+(a%10));
+            if(x < 0 && 0-rev < Integer.MIN_VALUE / 10){
+                return 0;
+            }
+            else if(rev > Integer.MAX_VALUE / 10) return 0;
+            rev = (rev * 10) + (a%10);
             a/=10;
         }
-        if(x<0){
-            if((0-num)<Integer.MIN_VALUE) return 0;
-            else return (int)(0-num);
-        }
-        else{
-            if(num > Integer.MAX_VALUE) return 0;
-            else return (int)num;
-        }
+        return (x < 0) ? 0 - rev : rev;
     }
 }
